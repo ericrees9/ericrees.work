@@ -1,18 +1,20 @@
 // The name is a variable font with a height axis (HGHT, in font units above
-// normal capitals; 2000 units = 1em). --rise is how tall the capitals should
-// be; the axis value follows from it, so width and stroke weight never change.
+// normal capitals; 2000 units = 1em). --rise is how tall the capitals should be,
+// and src/js/stretch.js sets --hght to match, so width and stroke weight never
+// change. Don't work it out here with tan(atan2()): iOS mixes up degrees and
+// radians, and the letters jump. Without JavaScript the capitals stay normal.
 .masthead {
   --size: clamp(52px, 17.6vw, 240px);
-  --rise: max(.75 * var(--size), 132px);
+  --rise: calc(.75 * var(--size));
   position: relative; padding-block: 14px 0; background: var(--band); color: var(--on-band);
   h1 {
     display: flex; align-items: flex-end; height: calc(var(--rise) + clamp(24px, 3vw, 40px)); margin-left: -.01em;
     font: 400 var(--size)/.75 "Besley Stretch", var(--head); letter-spacing: -.045em; white-space: nowrap;
-    font-variation-settings: "HGHT" calc(2000 * tan(atan2(var(--rise), var(--size))) - 1500);
+    font-variation-settings: "HGHT" var(--hght, 0);
   }
 }
 .folio { font-size: 0.9375rem; }
-.masthead.live { cursor: ns-resize; user-select: none; -webkit-user-select: none; }
+.masthead.live { --rise: max(.75 * var(--size), 132px); cursor: ns-resize; user-select: none; -webkit-user-select: none; }
 .masthead:not(.live) { padding-bottom: 26px; }
 .grip {
   display: flex; align-items: center; justify-content: center; height: 48px; padding-top: 8px; cursor: ns-resize; touch-action: none;

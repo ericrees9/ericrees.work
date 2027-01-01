@@ -2,7 +2,7 @@
   :root { color-scheme: light; --paper: #fff; --gutter: 0; }
   .sections, .career, .grip, .colophon, .skip, .front > :last-child { display: none; }
   body { font-size: 11px; }
-  .masthead { background: none; color: #000; --size: 40px; --rise: 30px; }
+  .masthead { background: none; color: #000; --size: 40px; --rise: 30px !important; --hght: 0 !important; }
   .front { display: block; margin-top: 12px; }
   .lede { font-size: 18px; }
   main > h2 { margin: 24px 0 8px; font-size: 20px; }

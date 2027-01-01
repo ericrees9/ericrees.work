@@ -20,8 +20,7 @@ module.exports = {
   optimization: {
     minimizer: [
       '...', // Terser, for the JavaScript.
-      // cssnano's calc step can't parse the tan(atan2()) in _masthead.scss.
-      new CssMinimizerPlugin({ minimizerOptions: { preset: ['default', { calc: false }] } }),
+      new CssMinimizerPlugin(),
     ],
   },
   plugins: [new MiniCssExtractPlugin({ filename: '[name].css' })],
