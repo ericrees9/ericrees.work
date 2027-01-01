@@ -13,7 +13,10 @@ defined( 'ABSPATH' ) || exit;
 wp_footer();
 ?>
 <footer class="colophon">
-	<p class="end" title="Newsroom shorthand for the end of a story">&ndash; 30 &ndash;</p>
+	<p class="end">
+		<span aria-hidden="true" title="<?php esc_attr_e( 'Newsroom shorthand for the end of a story', 'ericrees' ); ?>">&ndash; 30 &ndash;</span>
+		<span class="visually-hidden"><?php esc_html_e( '30, newsroom shorthand for the end of a story', 'ericrees' ); ?></span>
+	</p>
 	<p>
 		<?php
 		printf(

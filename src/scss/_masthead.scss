@@ -11,7 +11,7 @@
     font-variation-settings: "HGHT" calc(2000 * tan(atan2(var(--rise), var(--size))) - 1500);
   }
 }
-.folio { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; font-size: 15px; time { font-variant-numeric: normal; } }
+.folio { font-size: 0.9375rem; }
 .masthead.live { cursor: ns-resize; user-select: none; -webkit-user-select: none; }
 .masthead:not(.live) { padding-bottom: 26px; }
 .grip {

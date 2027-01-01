@@ -3,8 +3,9 @@
 .sections {
   position: sticky; top: 0; z-index: 2; background: var(--paper);
   border-bottom: 4px double var(--ink);
-  div { display: flex; column-gap: clamp(13px, 3vw, 36px); overflow-x: auto; scrollbar-width: none; scroll-target-group: auto; }
-  a { flex: none; padding: 11px 0 9px; font-size: clamp(15px, 4vw, 16px); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; }
+  ul { display: flex; column-gap: clamp(13px, 3vw, 36px); overflow-x: auto; scrollbar-width: none; scroll-target-group: auto; }
+  li { flex: none; }
+  a { display: block; padding: 11px 0 9px; font-size: clamp(0.9375rem, 4vw, 1rem); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; }
   a:hover { border-color: var(--line); }
   a:focus-visible { outline-offset: -3px; }
   .admin-bar & { @media (min-width: 601px) { top: 46px; } @media (min-width: 783px) { top: 32px; } }
