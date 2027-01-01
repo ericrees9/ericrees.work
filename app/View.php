@@ -20,4 +20,10 @@ final class View {
 		get_template_part( "views/$name", null, $data );
 		return trim( (string) ob_get_clean() );
 	}
+
+	/** Escaped HTML for a date range. Screen readers skip the dash, so they get the word "to". */
+	public static function dates( string $dates ): string {
+		$to = sprintf( '<span class="visually-hidden">%s </span>', esc_html__( 'to', 'ericrees' ) );
+		return str_replace( ' – ', " – $to", esc_html( $dates ) );
+	}
 }

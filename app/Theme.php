@@ -55,6 +55,7 @@ final class Theme {
 			new Front\Cleanup(),
 			new Front\Assets(),
 			new Front\Metadata( $this->roles ),
+			new Front\Semantics(),
 			new Front\EmailObfuscator(),
 		);
 	}

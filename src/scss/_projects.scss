@@ -1,18 +1,18 @@
-.byline { margin-top: 8px; color: var(--soft); font-size: 15px; }
+.byline { margin-top: 8px; color: var(--soft); font-size: 0.9375rem; }
 
 // Projects: the first is the lead story, the rest run in columns below it.
 .projects {
   display: grid; gap: 36px 56px;
   article { border-top: 1px solid var(--ink); padding-top: 18px; > .byline ~ *, > h3 ~ :not(.byline) { margin-top: 12px; } }
   img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 16px; }
-  @media (min-width: 640px) {
+  @media (min-width: 40em) {
     grid-template-columns: 1fr 1fr;
     article:first-child { grid-column: 1 / -1; }
   }
   article:first-child {
     border-top: 5px solid var(--ink);
-    h3 { font-size: clamp(30px, 4.6vw, 54px); }
-    > p:not(.byline) { max-width: 40em; font-size: 19px; }
+    h3 { font-size: clamp(1.875rem, 4.6vw, 3.375rem); }
+    > p:not(.byline) { max-width: 40em; font-size: 1.1875rem; }
     img { aspect-ratio: 2 / 1; }
   }
 }

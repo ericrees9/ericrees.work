@@ -3,7 +3,7 @@
   table, tbody { display: block; }
   tr {
     display: grid; gap: 2px 48px; padding-block: 14px; border-top: 1px solid var(--line);
-    @media (min-width: 600px) { grid-template-columns: 4fr 8fr; }
+    @media (min-width: 37.5em) { grid-template-columns: 4fr 8fr; }
     &:first-child { border-top: 5px solid var(--ink); }
   }
   td { padding: 0; }

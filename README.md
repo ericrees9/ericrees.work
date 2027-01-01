@@ -53,7 +53,7 @@ user list. It makes the site a smaller target. It is not a firewall.
 - **Projects:** Projects > Add project. Title, text, optional image, client, year
   and link. The section and its menu link appear once one is published. The
   lowest Order runs as the lead story. Three drafts are included.
-- **Top line:** the left side is the site tagline.
+- **Top line:** the site tagline.
 - **Search description:** the page excerpt.
 - **Schema `sameAs`:** any https link on the page with `rel="me"`.
 
@@ -68,7 +68,7 @@ Markup is in `views/` and the root templates.
 | `app/Content/` | Post types, the `Role` and `Project` objects, and the repositories that load them |
 | `app/Fields/` | Admin inputs: text, date, URL, select |
 | `app/Blocks/` | Server-rendered blocks, each paired with `views/blocks/{name}.php` |
-| `app/Front/` | Head tags, assets, navigation, cleanup |
+| `app/Front/` | Head tags, assets, navigation, accessibility roles, cleanup |
 
 - **Add a field to projects:** add it to `ProjectPostType::fields()`, read it in
   `Project::from_post()`, and print it in `views/blocks/projects.php`.
@@ -83,7 +83,19 @@ Markup is in `views/` and the root templates.
 `fonts/besley-stretch.woff2` is Besley ExtraBold with a height axis, `HGHT`,
 added by `tools/stretch-font.py` (Python, needs fonttools and brotli).
 The letters in "Eric Rees" are tuned by hand; other letters use a simpler rule.
+A small copy with only the letters in "Eric Rees" is printed inside the page, so
+the name never waits for a font. A page title with other letters uses the full
+file instead. `tools/trim-fonts.py` makes that copy and trims the other two fonts.
 `src/js/stretch.js` sets `--rise` on the masthead and CSS turns it into the axis value.
+
+## Accessibility
+
+- `app/Front/Semantics.php` puts back the list and table roles that the CSS removes.
+  In every table, the first cell of a row is that row's header, and the heading
+  above the table is its name.
+- `View::dates()` prints date ranges so that screen readers say "to" for the dash.
+- Font sizes are in `rem`, so they follow the browser's text size setting.
+- Give each project image alt text in the Media Library.
 
 ## Styles and JavaScript
 
@@ -95,4 +107,4 @@ Webpack bundles both from one entry, `src/js/theme.js`. The output is printed in
 
 Colors are the custom properties in `src/scss/_tokens.scss`.
 
-Fonts: Besley and Schibsted Grotesk, subset to Latin, SIL Open Font License (`fonts/OFL-*.txt`).
+Fonts: Besley (weights 600 to 700) and Schibsted Grotesk, cut to basic Latin and common accents, SIL Open Font License (`fonts/OFL-*.txt`).

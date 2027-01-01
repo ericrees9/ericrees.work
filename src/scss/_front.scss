@@ -8,6 +8,6 @@
     > :last-child { position: relative; &::before { content: ""; position: absolute; inset: 0 auto 0 -28px; border-left: 1px solid var(--line); } }
   }
 }
-.lede { font: 600 clamp(27px, 3.9vw, 48px)/1.17 var(--head); letter-spacing: -.02em; text-wrap: pretty; }
+.lede { font: 600 clamp(1.6875rem, 3.9vw, 3rem)/1.17 var(--head); letter-spacing: -.02em; text-wrap: pretty; }
 main > p { margin-top: 20px; }
 main > h2 { margin-top: clamp(64px, 8vw, 104px); margin-bottom: 20px; }
