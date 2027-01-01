@@ -1,6 +1,6 @@
 {
   "$schema": "https://schemas.wp.org/trunk/theme.json",
-  "version": 3,
+  "version": 4,
   "settings": {
     "color": { "custom": false, "customGradient": false, "customDuotone": false, "defaultPalette": false, "defaultGradients": false, "defaultDuotone": false, "palette": [] },
     "typography": { "customFontSize": false, "defaultFontSizes": false, "dropCap": false, "fontSizes": [], "fontFamilies": [] },
