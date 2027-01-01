@@ -86,7 +86,7 @@ The letters in "Eric Rees" are tuned by hand; other letters use a simpler rule.
 A small copy with only the letters in "Eric Rees" is printed inside the page, so
 the name never waits for a font. A page title with other letters uses the full
 file instead. `tools/trim-fonts.py` makes that copy and trims the other two fonts.
-`src/js/stretch.js` sets `--rise` on the masthead and CSS turns it into the axis value.
+`src/js/stretch.js` sets `--rise` (height in px) and `--hght` (the matching axis value) on the masthead.
 
 ## Accessibility
 
