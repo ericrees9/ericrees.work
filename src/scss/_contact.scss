@@ -1,0 +1,8 @@
+.contact {
+  margin-top: clamp(64px, 8vw, 104px); padding-block: clamp(44px, 6vw, 80px);
+  background: var(--band); color: var(--on-band);
+  a { text-decoration-color: currentColor; }
+  :focus-visible { outline-color: currentColor; }
+  .email { margin-top: 18px; font: 600 clamp(27px, 5.6vw, 68px)/1.2 var(--head); letter-spacing: -.03em; }
+  .links { margin-top: 18px; a { display: inline-block; padding: 10px 0; margin-right: 24px; } }
+}

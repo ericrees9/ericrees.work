@@ -1,0 +1,17 @@
+// A two-ink print job: black and army green on newsprint. Ochre is the
+// highlighter. Marketing years print as a line screen, development as solid.
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#e9e7dd, #1b1d16);
+  --ink: light-dark(#1d1f17, #e6e3d6);
+  --soft: light-dark(#5a5b4e, #a9a898);
+  --line: light-dark(#c3c1b2, #3d4032);
+  --green: light-dark(#4b5239, #a3ad82);
+  --band: light-dark(#4b5239, #3a402c);
+  --on-band: #efede3;
+  --screen: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 5px);
+  --head: "Besley", Rockwell, Georgia, serif;
+  --gutter: max(20px, calc(50vw - 600px));
+}
+
+$wide: 820px;

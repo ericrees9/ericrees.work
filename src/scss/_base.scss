@@ -1,0 +1,41 @@
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+
+html {
+  scroll-padding-top: 76px;
+  -webkit-text-size-adjust: 100%;
+  @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.4vw, 46px); }
+h3 { font-size: 25px; }
+h4 { font-size: 17px; }
+img { display: block; max-width: 100%; height: auto; }
+time { font-variant-numeric: tabular-nums; }
+
+a {
+  color: inherit;
+  text-decoration-color: var(--green);
+  text-underline-offset: .16em;
+  text-decoration-thickness: 2px;
+  &:hover { text-decoration-thickness: 4px; }
+}
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: -999px; z-index: 3; padding: 12px; background: var(--paper);
+  &:focus { left: 8px; top: 8px; }
+}
+
+// Every direct child of main sits on the same gutter.
+.masthead, .sections, .top, main > *, .colophon { padding-inline: var(--gutter); }

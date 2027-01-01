@@ -1,0 +1,13 @@
+@use 'tokens' as *;
+
+// Front: headline left, standfirst right, column rule between.
+.front {
+  display: grid; gap: 20px; margin-top: clamp(28px, 4vw, 52px);
+  @media (min-width: $wide) {
+    grid-template-columns: 8fr 4fr; gap: 56px;
+    > :last-child { position: relative; &::before { content: ""; position: absolute; inset: 0 auto 0 -28px; border-left: 1px solid var(--line); } }
+  }
+}
+.lede { font: 600 clamp(27px, 3.9vw, 48px)/1.17 var(--head); letter-spacing: -.02em; text-wrap: pretty; }
+main > p { margin-top: 20px; }
+main > h2 { margin-top: clamp(64px, 8vw, 104px); margin-bottom: 20px; }

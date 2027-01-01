@@ -1,0 +1,23 @@
+// The name is a variable font with a height axis (HGHT, in font units above
+// normal capitals; 2000 units = 1em). --rise is how tall the capitals should
+// be; the axis value follows from it, so width and stroke weight never change.
+.masthead {
+  --size: clamp(52px, 17.6vw, 240px);
+  --rise: max(.75 * var(--size), 132px);
+  position: relative; padding-block: 14px 0; background: var(--band); color: var(--on-band);
+  h1 {
+    display: flex; align-items: flex-end; height: calc(var(--rise) + clamp(24px, 3vw, 40px)); margin-left: -.01em;
+    font: 400 var(--size)/.75 "Besley Stretch", var(--head); letter-spacing: -.045em; white-space: nowrap;
+    font-variation-settings: "HGHT" calc(2000 * tan(atan2(var(--rise), var(--size))) - 1500);
+  }
+}
+.folio { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; font-size: 15px; time { font-variant-numeric: normal; } }
+.masthead.live { cursor: ns-resize; user-select: none; -webkit-user-select: none; }
+.masthead:not(.live) { padding-bottom: 26px; }
+.grip {
+  display: flex; align-items: center; justify-content: center; height: 48px; padding-top: 8px; cursor: ns-resize; touch-action: none;
+  margin-inline: calc(-1 * var(--gutter));
+  &::before { content: ""; width: 48px; height: 8px; border-block: 2px solid; opacity: .7; }
+  &:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+  &[hidden] { display: none; }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ericrees-theme",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode production",
+    "watch": "webpack --mode development --watch"
+  },
+  "devDependencies": {
+    "css-loader": "^7.1.5",
+    "css-minimizer-webpack-plugin": "^8.0.0",
+    "mini-css-extract-plugin": "^2.10.2",
+    "sass": "^2.3.0",
+    "sass-loader": "^17.2.0",
+    "webpack": "^5.114.5",
+    "webpack-cli": "^8.0.0"
+  }
+}

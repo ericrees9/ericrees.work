@@ -1,0 +1,16 @@
+/*
+Theme Name: Eric Rees
+Author: Eric Rees
+Author URI: https://github.com/ericrees9
+Description: One-page resume theme. Editable in the block editor, inline CSS, three small fonts, and about 1 KB of JavaScript.
+Version: 1.3.2
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 8.1
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ericrees
+
+Styles live in src/scss/ and compile to build/theme.css, which is
+printed inline in the head. This file only identifies the theme.
+*/

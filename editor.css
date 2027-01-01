@@ -1,0 +1,6 @@
+/* Block editor only: load the fonts and give the canvas the page's gutter. */
+@font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Besley"; src: url("fonts/besley.woff2") format("woff2"); font-weight: 500 800; }
+body { padding-inline: max(20px, calc(50% - 600px)); }
+h2 { margin-block: 64px 20px; }
+.contact { padding-inline: 20px; }

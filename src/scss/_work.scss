@@ -1,0 +1,28 @@
+@use 'tokens' as *;
+
+.work article {
+  display: grid; gap: 20px 48px; padding-block: 22px 48px; border-top: 1px solid var(--ink);
+  &:first-child { border-top-width: 5px; }
+  @media (min-width: $wide) { grid-template-columns: 4fr 8fr; }
+  > header p { color: var(--soft); }
+  > header h3 + p { color: var(--ink); margin-top: 8px; }
+  .wp-block-list {
+    margin-top: 20px;
+    li + li { margin-top: 14px; }
+    @media (min-width: 1000px) { columns: 2; column-gap: 40px; column-rule: 1px solid var(--line); li { break-inside: avoid; } }
+  }
+}
+:target > header h3, .projects :target h3, li:target b { background: #e0ae4a; color: #1d1f17; box-shadow: 0 0 0 5px #e0ae4a; }
+
+.clients {
+  display: grid; gap: 28px 40px;
+  @media (min-width: 640px) { grid-template-columns: 1fr 1fr; }
+  time { display: block; margin-bottom: 6px; color: var(--soft); font-size: 15px; }
+  .work & { margin-top: 28px; }
+}
+
+.before li {
+  display: grid; grid-template-columns: 1fr auto; column-gap: 20px; padding-block: 10px; border-top: 1px solid var(--line);
+  &:first-child { border: 0; padding-top: 2px; }
+  @media (min-width: 600px) { grid-template-columns: 9em 1fr; }
+}
