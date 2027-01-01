@@ -1,0 +1,57 @@
+name: Deploy theme
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Build CSS and JavaScript
+        run: |
+          npm ci
+          npm run build
+
+      - name: Check PHP syntax
+        run: find . -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Collect only the files the site needs
+        run: |
+          mkdir "$RUNNER_TEMP/theme"
+          rsync -a --exclude='.*' --exclude=node_modules --exclude=/src \
+            --exclude=/tools --exclude='/package*.json' \
+            --exclude=/webpack.config.js --exclude=/README.md \
+            ./ "$RUNNER_TEMP/theme/"
+
+      - name: Copy to the droplet
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy
+          rsync -rlpt --delete --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes" \
+            "$RUNNER_TEMP/theme/" deploy@24.199.109.83:/
+
+      - name: Check the site still loads
+        run: curl -fsS --retry 3 -o /dev/null https://ericrees.work/
